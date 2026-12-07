@@ -70,7 +70,11 @@ const UNKNOWN_FACT = "This page is too old to say what the next fill does with i
 // code this bundle has never heard of (a tool may add a mode
 // server-side before this table learns it). `subject` is the tool as
 // a user names it; `fix` renders only where it is the user's to do.
-const TOOL_SUBJECT: Record<ToolKey, string> = { web_search: "Web search", find_contacts: "Finding contacts" };
+const TOOL_SUBJECT: Record<ToolKey, string> = {
+  web_search: "Web search",
+  find_contacts: "Finding contacts",
+  find_person_email: "Person email lookup",
+};
 // `rowScoped` marks the fragments that describe THIS ROW's weather;
 // a deployment fact (not configured) or an unknowable one gets no
 // "on this row", because the scope would assert what the code knows
@@ -93,6 +97,13 @@ const TOOL_COPY: Record<ToolKey, Partial<Record<ToolStatus, ToolCopy>>> = {
   find_contacts: {
     not_configured: {
       said: "isn't set up: it needs a metered search vendor",
+      fix: "Set it up under the agent's Tools.",
+      rowScoped: false,
+    },
+  },
+  find_person_email: {
+    not_configured: {
+      said: "isn't set up: its Apollo key is missing",
       fix: "Set it up under the agent's Tools.",
       rowScoped: false,
     },

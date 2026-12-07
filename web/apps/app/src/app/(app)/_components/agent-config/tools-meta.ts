@@ -8,6 +8,7 @@ export type { AgentToolKey };
 const TOOL_LABELS: Record<AgentToolKey, string> = {
   web_search: "Web search",
   find_contacts: "Find contacts",
+  find_person_email: "Person email",
 };
 
 // Display ORDER is a product decision, never a JSON-sort artifact
@@ -15,7 +16,7 @@ const TOOL_LABELS: Record<AgentToolKey, string> = {
 // roster chips, and the copy all narrate web search first).
 // Pinned by tools-meta.test.ts as SET-EQUAL to the wire keys: a wire
 // tool missing here would silently vanish from every surface.
-export const TOOL_ORDER: readonly AgentToolKey[] = ["web_search", "find_contacts"];
+export const TOOL_ORDER: readonly AgentToolKey[] = ["web_search", "find_contacts", "find_person_email"];
 
 // The ONE tool registry the agents list, the toggles, and the
 // builder's empty state all read: keys come from the contract's

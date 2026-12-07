@@ -10,7 +10,7 @@ const stored = {
   provider: "openai_compatible" as const,
   source: "ollama",
   model: "test-model",
-  tools: { web_search: true, find_contacts: false },
+  tools: { web_search: true, find_contacts: false, find_person_email: false },
   outputs: [{ key: "founder", label: "Founder", type: "text" as const, description: "Full name" }],
 };
 

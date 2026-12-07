@@ -43,7 +43,7 @@ test("a well-shaped draft survives whole", () => {
   // whose defaulted verdict fields fill in the same way.
   assert.deepEqual(parseDraft(JSON.stringify(stored)), {
     ...stored,
-    tools: { web_search: true, find_contacts: false },
+    tools: { web_search: true, find_contacts: false, find_person_email: false },
     // The collection fields materialize their empty defaults now (the
     // contract ships literal defaults, so an absent key parses as the
     // empty value instead of undefined).

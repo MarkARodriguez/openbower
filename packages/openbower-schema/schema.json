@@ -40,7 +40,7 @@
           "additionalProperties": {
             "type": "string"
           },
-          "description": "Each tool's availability BEFORE a run, keyed by registered tool name (web_search, find_contacts): 'open' gates the toggle on; any other code is the reason it is off (today only 'not_configured' can appear here; the run-time codes ride the cells).",
+          "description": "Each tool's availability BEFORE a run, keyed by registered tool name (web_search, find_contacts, find_person_email): 'open' gates the toggle on; any other code is the reason it is off (today only 'not_configured' can appear here; the run-time codes ride the cells).",
           "title": "Tools",
           "type": "object"
         },
@@ -240,6 +240,11 @@
         "find_contacts": {
           "default": false,
           "title": "Find Contacts",
+          "type": "boolean"
+        },
+        "find_person_email": {
+          "default": false,
+          "title": "Find Person Email",
           "type": "boolean"
         },
         "web_search": {
@@ -3439,6 +3444,13 @@
     "TEST_VALUE_MAX_LENGTH": 512,
     "TOOL_STATUSES": {
       "find_contacts": [
+        "open",
+        "not_configured",
+        "rate_limited",
+        "unreachable",
+        "error"
+      ],
+      "find_person_email": [
         "open",
         "not_configured",
         "rate_limited",

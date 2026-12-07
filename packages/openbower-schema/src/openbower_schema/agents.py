@@ -80,6 +80,7 @@ class AgentTools(BaseModel):
 
     web_search: bool = False
     find_contacts: bool = False
+    find_person_email: bool = False
 
 
 class AgentOutput(BaseModel):
@@ -194,7 +195,11 @@ ToolStatusWire = Literal["open", "not_configured", "rate_limited", "unreachable"
 # shipped as an x-constant so the client types its copy table per tool.
 # Mirrors the server enums (agents.constants.SearchStatus), pinned.
 SEARCH_STATUSES: tuple[str, ...] = get_args(ToolStatusWire)
-TOOL_STATUSES: dict[str, tuple[str, ...]] = {"web_search": SEARCH_STATUSES, "find_contacts": SEARCH_STATUSES}
+TOOL_STATUSES: dict[str, tuple[str, ...]] = {
+    "web_search": SEARCH_STATUSES,
+    "find_contacts": SEARCH_STATUSES,
+    "find_person_email": SEARCH_STATUSES,
+}
 
 
 class AgentCatalog(BaseModel):
@@ -217,7 +222,7 @@ class AgentCatalog(BaseModel):
     )
     tools: dict[str, str] = Field(
         description="Each tool's availability BEFORE a run, keyed by registered tool name "
-        "(web_search, find_contacts): 'open' gates the toggle on; any other code is the reason "
+        "(web_search, find_contacts, find_person_email): 'open' gates the toggle on; any other code is the reason "
         "it is off (today only 'not_configured' can appear here; the run-time codes ride the "
         "cells)."
     )

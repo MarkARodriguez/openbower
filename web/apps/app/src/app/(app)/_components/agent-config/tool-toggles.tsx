@@ -1,6 +1,6 @@
 "use client";
 
-import { Globe, Users } from "lucide-react";
+import { Globe, Mail, Users } from "lucide-react";
 import { Button, Card, Switch } from "@bower/ui";
 import type { AgentCatalog, AgentTools } from "@bower/api";
 
@@ -20,6 +20,10 @@ const TOOL_DETAIL: Record<AgentToolKey, { icon: typeof Globe; hint: string }> = 
   find_contacts: {
     icon: Users,
     hint: "Find people's LinkedIn profiles matching the prompt; links stay grounded in evidence.",
+  },
+  find_person_email: {
+    icon: Mail,
+    hint: "Look up a named person's email at their company, using Apollo. Costs Apollo credits per lookup.",
   },
 };
 

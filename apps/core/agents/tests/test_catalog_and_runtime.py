@@ -322,7 +322,10 @@ class SearchAvailabilityTests(TestCase):
         # contact search still requires the metered vendor setup.
         with self.settings(TOOL_WIRING={"web_search": "duckduckgo"}, TOOL_VENDOR_KEYS={}):
             body = self.client.get(reverse("agents_catalog")).json()
-        self.assertEqual(body["tools"], {"web_search": "open", "find_contacts": "not_configured"})
+        self.assertEqual(
+            body["tools"],
+            {"web_search": "open", "find_contacts": "not_configured", "find_person_email": "not_configured"},
+        )
 
     def test_an_explicit_paid_provider_without_credentials_is_unavailable(self):
         # No source override: an open source here would fire a REAL
@@ -397,14 +400,18 @@ class SearchAvailabilityTests(TestCase):
     def test_credentialed_provider_is_available(self):
         with self.settings(**{**_TEST_SETTINGS, "INFERENCE_SOURCES": {"openai_compatible": {}}}):
             body = self.client.get(reverse("agents_catalog")).json()
-        self.assertEqual(body["tools"], {"web_search": "open", "find_contacts": "open"})
+        self.assertEqual(
+            body["tools"], {"web_search": "open", "find_contacts": "open", "find_person_email": "not_configured"}
+        )
 
     def test_contacts_pin_their_own_provider_regardless_of_the_switch(self):
         # Web search on the free provider + serper credentials keeps
         # contacts fully available; the switch never gates them.
         with self.settings(TOOL_WIRING={"web_search": "duckduckgo"}, TOOL_VENDOR_KEYS={"serper": {"api_key": "k"}}):
             body = self.client.get(reverse("agents_catalog")).json()
-        self.assertEqual(body["tools"], {"web_search": "open", "find_contacts": "open"})
+        self.assertEqual(
+            body["tools"], {"web_search": "open", "find_contacts": "open", "find_person_email": "not_configured"}
+        )
 
     def test_a_gated_tool_is_never_offered_to_the_model(self):
         from agents.constants import SearchStatus
@@ -1401,7 +1408,10 @@ class AgenticLoopTests(TestCase):
             )
         self.assertEqual(body["cells"], {})
         self.assertEqual(body["declined_cause"], "tool_not_configured")
-        self.assertEqual(body["tools"], {"web_search": "open", "find_contacts": "not_configured"})
+        self.assertEqual(
+            body["tools"],
+            {"web_search": "open", "find_contacts": "not_configured", "find_person_email": "not_configured"},
+        )
 
     def test_a_model_transient_outranks_a_closed_provider(self):
         # The RANK, pinned: the answerer's own cause wins over the

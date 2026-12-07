@@ -163,31 +163,34 @@ def validate_tool_config() -> None:
     from django.conf import settings
     from django.core.exceptions import ImproperlyConfigured
 
+    from .contacts.apollo_client import CREDENTIAL_VENDORS
     from .search.machinery import SearchToolSpec
     from .search.providers.registry import all_providers
 
     vendors = {p.name: p for p in all_providers()}
-    unknown = set(settings.TOOL_VENDOR_KEYS) - set(vendors)
+    # A credential-only vendor (a people API, not a search provider) has a
+    # table and no provider spec: its keys are declared beside its client.
+    credential_only = {name: keys for name, keys in CREDENTIAL_VENDORS.items() if name not in vendors}
+    unknown = set(settings.TOOL_VENDOR_KEYS) - set(vendors) - set(credential_only)
     if unknown:
         raise ImproperlyConfigured(
             f"unknown vendor section(s) in the tools config: {', '.join(sorted(unknown))} "
-            f"(registered vendors: {', '.join(sorted(vendors))})"
+            f"(registered vendors: {', '.join(sorted(set(vendors) | set(credential_only)))})"
         )
-    for name, spec in vendors.items():
+    config_keys = {name: spec.config_keys for name, spec in vendors.items()} | credential_only
+    for name, keys in config_keys.items():
         table = settings.TOOL_VENDOR_KEYS.get(name)
         if table is None:
             continue
         problems = []
-        gap = sorted(key for key in spec.config_keys if not table.get(key))
+        gap = sorted(key for key in keys if not table.get(key))
         if gap:
             problems.append(f"missing or empty {', '.join(gap)}")
-        extra = sorted(set(table) - set(spec.config_keys))
+        extra = sorted(set(table) - set(keys))
         if extra:
             problems.append(f"unknown {', '.join(extra)}")
         if problems:
-            raise ImproperlyConfigured(
-                f"the [{name}] table needs exactly: {', '.join(spec.config_keys)} ({'; '.join(problems)})"
-            )
+            raise ImproperlyConfigured(f"the [{name}] table needs exactly: {', '.join(keys)} ({'; '.join(problems)})")
     rosters = {tool.name: tool.vendors for tool in _REGISTRY.values() if isinstance(tool, SearchToolSpec)}
     for tool_name, vendor in settings.TOOL_WIRING.items():
         roster = rosters.get(tool_name)
