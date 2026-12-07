@@ -34,7 +34,6 @@ class SpecTests(SimpleTestCase):
     def test_failure_modes_are_derived_and_cover_the_status_codes(self):
         modes = tool.SPEC.failure_modes
         self.assertEqual(modes[ToolStatus.NOT_CONFIGURED], FailureMode.FATAL)
-        self.assertEqual(modes["rejected"], FailureMode.FATAL)
         self.assertEqual(modes[ToolStatus.RATE_LIMITED], FailureMode.TRANSIENT)
         self.assertEqual(modes[ToolStatus.UNREACHABLE], FailureMode.HAZARD)
 

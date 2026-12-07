@@ -279,7 +279,7 @@ class SheetWireTests(TestCase):
         item = self.client.get(reverse("agents_index")).json()["items"][0]
         self.assertNotIn("config", item)
         self.assertEqual(item["model"], CONFIG["model"])
-        self.assertEqual(set(item["tools"]), {"web_search", "find_contacts"})
+        self.assertEqual(set(item["tools"]), {"web_search", "find_contacts", "find_person_email"})
 
 
 class ReadClampTests(TestCase):
@@ -395,7 +395,7 @@ class ReadClampTests(TestCase):
         )
         resp = self.client.get(reverse("agents_detail", args=[str(row.id)]))
         self.assertEqual(resp.status_code, 200)
-        self.assertEqual(set(resp.json()["config"]["tools"]), {"web_search", "find_contacts"})
+        self.assertEqual(set(resp.json()["config"]["tools"]), {"web_search", "find_contacts", "find_person_email"})
 
 
 class ReservedOutputKeyTests(TestCase):

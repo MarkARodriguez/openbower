@@ -193,7 +193,7 @@ class RegistryContentPins(SimpleTestCase):
         # Blame for a blank goes to the FIRST toggled tool that
         # closed unserved; registration order is that order, pinned
         # against the wire shape's field order.
-        toggled = registry.toggled_tools(_config(web_search=True, find_contacts=True))
+        toggled = registry.toggled_tools(_config(web_search=True, find_contacts=True, find_person_email=True))
         self.assertEqual([spec.name for spec in toggled], list(AgentTools.model_fields))
 
     def test_toggles_select_specs_by_name(self):

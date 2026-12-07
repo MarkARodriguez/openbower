@@ -31,16 +31,9 @@ class ApolloToolError(ToolError):
 
 
 class ApolloNotConfigured(ApolloToolError):
-    """No Apollo key in the tools config: fatal until it is set up."""
+    """No usable Apollo key: missing, or refused by Apollo. Fatal until the key is set up."""
 
     code = ToolStatus.NOT_CONFIGURED
-    mode = FailureMode.FATAL
-
-
-class ApolloRejected(ApolloToolError):
-    """Apollo refused the key (401 or 403): fatal until the key is fixed."""
-
-    code = "rejected"
     mode = FailureMode.FATAL
 
 
@@ -67,7 +60,7 @@ class ApolloFailed(ApolloToolError):
 
 _CODE_TO_ERROR: dict[str, type[ApolloToolError]] = {
     "not_configured": ApolloNotConfigured,
-    "rejected": ApolloRejected,
+    "rejected": ApolloNotConfigured,
     "rate_limited": ApolloRateLimited,
     "unreachable": ApolloUnreachable,
     "error": ApolloFailed,
@@ -78,12 +71,8 @@ _ERRORS = family_errors(ApolloToolError)
 
 _COPY: dict[str, FailureCopy] = {
     "not_configured": FailureCopy(
-        problem="Person email lookup isn't set up: the Apollo key is missing from the tools config.",
-        remedy="Add an [apollo] api_key to config/tools.toml and reload the services.",
-    ),
-    "rejected": FailureCopy(
-        problem="Apollo refused the key for person email lookup.",
-        remedy="Check that the key is valid and allows the people match endpoint.",
+        problem="Person email lookup isn't set up: its Apollo key is missing or was refused.",
+        remedy="Add a valid [apollo] api_key to config/tools.toml, with the people match endpoint, and reload the services.",
     ),
     "rate_limited": FailureCopy(
         problem="Apollo is rate-limiting person email lookup right now.",

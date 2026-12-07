@@ -189,7 +189,7 @@ class ToolConfigGateTests(SimpleTestCase):
             self.assertRaisesMessage(ImproperlyConfigured, "mystery") as caught,
         ):
             validate_tool_config()
-        self.assertIn("registered vendors: duckduckgo, serper", str(caught.exception))
+        self.assertIn("registered vendors: apollo, duckduckgo, serper", str(caught.exception))
 
     def test_an_empty_table_refuses_naming_the_declared_keys(self):
         # Present-but-empty is a mistake (the operator plainly meant
